@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Profile - Professional portfolio, career timeline, education, and skills.">
+  <title>Praveen Kumar B | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item">Help</a>
+                <a href="#" class="me-dropdown-item">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openModal('edit-profile-modal')">
+      <i class="fa-solid fa-user-gear"></i>
+      <span>Edit</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main Profile Container Grid
+       ========================================== -->
+  <div class="main-container profile-layout fade-in-up">
+
+    <!-- Left Main Column -->
+    <div class="profile-column-left">
+
+      <!-- Header Bio Card -->
+      <section class="profile-main-card card-widget">
+        <div class="profile-banner-container" style="background-image: url('assets/images/explore_1.jpg');"></div>
+        <div class="profile-avatar-container">
+          <img src="assets/avatars/avatar_praveen.jpg" alt="Praveen Kumar B Avatar">
+        </div>
+        
+        <div class="profile-main-actions">
+          <button class="btn-profile-edit" id="edit-profile-trigger">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+
+        <div class="profile-info-block">
+          <div class="profile-fullname-row">
+            <h1 id="profile-page-fullname">Praveen Kumar B</h1>
+            <i class="fa-solid fa-certificate badge-premium" title="Premium Subscriber"></i>
+          </div>
+          <p class="profile-headline-text" id="profile-page-headline">Frontend Developer | HTML, CSS, JavaScript</p>
+          <div class="profile-location-row" id="profile-page-location">
+            <span>Erode, Tamil Nadu, India</span> &bull; 
+            <a href="#" class="profile-contact-link" onclick="showToast('Contact Info modal opened.')">Contact info</a>
+          </div>
+          <a href="network.html" class="profile-connections-count">1,243 connections</a>
+          
+          <div class="profile-actions-bar">
+            <button class="btn-primary-pill" onclick="showToast('Profile open to jobs settings')">Open to</button>
+            <button class="btn-outline-pill" onclick="showToast('Add profile section modal')">Add profile section</button>
+            <button class="btn-secondary-pill" onclick="showToast('More settings menu')">More</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="profile-section-card">
+        <div class="profile-section-header">
+          <h2>About</h2>
+          <button class="btn-profile-edit" onclick="openModal('edit-profile-modal')"><i class="fa-solid fa-pen"></i></button>
+        </div>
+        <p class="profile-about-text" id="profile-page-about">Passionate Frontend Developer focused on building clean, high-performance user interfaces. Experienced in implementing responsive designs, CSS flexbox and grid layouts, and custom JavaScript animations. Open to new collaborations and career opportunities.</p>
+      </section>
+
+      <!-- Experience Section -->
+      <section class="profile-section-card">
+        <div class="profile-section-header">
+          <h2>Experience</h2>
+          <div class="profile-section-edit-actions">
+            <button class="btn-profile-edit" onclick="showToast('Add experience item')"><i class="fa-solid fa-plus" style="font-size:18px;"></i></button>
+          </div>
+        </div>
+        <!-- Load timeline from profiles.js -->
+        <div class="timeline-list" id="experience-timeline"></div>
+      </section>
+
+      <!-- Education Section -->
+      <section class="profile-section-card">
+        <div class="profile-section-header">
+          <h2>Education</h2>
+          <div class="profile-section-edit-actions">
+            <button class="btn-profile-edit" onclick="showToast('Add education item')"><i class="fa-solid fa-plus" style="font-size:18px;"></i></button>
+          </div>
+        </div>
+        <!-- Load timeline from profiles.js -->
+        <div class="timeline-list" id="education-timeline"></div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="profile-section-card">
+        <div class="profile-section-header">
+          <h2>Skills</h2>
+          <div class="profile-section-edit-actions">
+            <button class="btn-profile-edit" onclick="showToast('Add new skill')"><i class="fa-solid fa-plus" style="font-size:18px;"></i></button>
+          </div>
+        </div>
+        <div class="skills-list">
+          <div class="skill-item">
+            <span class="skill-title" onclick="endorseSkill(this)" data-endorsed="false">HTML5</span>
+            <div class="skill-endorsement">
+              <i class="fa-regular fa-circle-check"></i>
+              <span>Endorsed by <strong><span class="endorse-count">14</span></strong> connections</span>
+            </div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-title" onclick="endorseSkill(this)" data-endorsed="false">CSS3 (Grid/Flexbox)</span>
+            <div class="skill-endorsement">
+              <i class="fa-regular fa-circle-check"></i>
+              <span>Endorsed by <strong><span class="endorse-count">12</span></strong> connections</span>
+            </div>
+          </div>
+          <div class="skill-item">
+            <span class="skill-title" onclick="endorseSkill(this)" data-endorsed="false">JavaScript (ES6+)</span>
+            <div class="skill-endorsement">
+              <i class="fa-regular fa-circle-check"></i>
+              <span>Endorsed by <strong><span class="endorse-count">19</span></strong> connections</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Sidebar Column -->
+    <aside class="right-column" style="display:flex; flex-direction:column; gap:12px;">
+      
+      <!-- suggested connections list -->
+      <div class="card-widget suggested-connections-card">
+        <h3>People also viewed</h3>
+        <div class="suggested-connections-list">
+          <div class="suggested-user-row" onclick="window.location.href='profile.html'">
+            <img src="assets/avatars/avatar_travel.jpg" alt="">
+            <div class="suggested-user-info">
+              <span class="suggested-user-name">Sarah Connor</span>
+              <span class="suggested-user-headline">Senior UI/UX Researcher</span>
+            </div>
+          </div>
+          <div class="suggested-user-row" onclick="window.location.href='profile.html'">
+            <img src="assets/avatars/avatar_chef.jpg" alt="">
+            <div class="suggested-user-info">
+              <span class="suggested-user-name">Marco Silva</span>
+              <span class="suggested-user-headline">Founder & Head Chef</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ==========================================
+       4. Edit Profile Dialog Modal
+       ========================================== -->
+  <div class="modal" id="edit-profile-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Edit intro</h3>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="edit-profile-form">
+        <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="profile-edit-name">Full Name</label>
+            <input type="text" id="profile-edit-name" class="form-input" style="height:36px;" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profile-edit-headline">Headline</label>
+            <input type="text" id="profile-edit-headline" class="form-input" style="height:36px;" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profile-edit-location">Location</label>
+            <input type="text" id="profile-edit-location" class="form-input" style="height:36px;" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profile-edit-about">About (Summary)</label>
+            <textarea id="profile-edit-about" class="form-input" style="height:100px; resize:none; padding:8px;" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary modal-close">Cancel</button>
+          <button type="submit" class="btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

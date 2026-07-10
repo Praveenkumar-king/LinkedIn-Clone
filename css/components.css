@@ -1,0 +1,1284 @@
+/* components.css - LinkedIn Clone core UI components styling */
+
+/* ==========================================
+   1. Share Post Creator Card (.share-box)
+   ========================================== */
+.share-box {
+  padding: 12px 16px 8px 16px;
+  background-color: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.share-box-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.share-box-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btn-trigger-post {
+  flex-grow: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 35px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 14px;
+  transition: background-color 0.15s;
+}
+
+.btn-trigger-post:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.share-box-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.share-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.15s;
+}
+
+.share-option-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.share-option-btn i {
+  font-size: 18px;
+}
+
+.share-option-btn.opt-photo i { color: #70b5f9; }
+.share-option-btn.opt-video i { color: #7fc15c; }
+.share-option-btn.opt-event i { color: #e7a33e; }
+.share-option-btn.opt-article i { color: #f5987e; }
+
+/* ==========================================
+   2. Post Card Feed (.post-card)
+   ========================================== */
+.post-card {
+  margin-top: 8px;
+  background-color: var(--bg-card);
+}
+
+.post-card-header {
+  padding: 12px 16px 0 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.post-poster-info {
+  display: flex;
+  gap: 12px;
+}
+
+.poster-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.poster-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.poster-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.poster-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.post-time-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.post-options-btn {
+  font-size: 16px;
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-options-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.post-card-body {
+  padding: 12px 16px;
+}
+
+.post-text {
+  font-size: 14px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.post-image-wrapper {
+  width: 100%;
+  margin-top: 10px;
+  background-color: var(--bg-body);
+  max-height: 450px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-image-wrapper img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Post Social Statistics Counters */
+.post-social-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.reactions-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reaction-icons {
+  display: flex;
+}
+
+.reaction-icons i {
+  font-size: 12px;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: 1px solid var(--bg-card);
+  margin-left: -4px;
+}
+
+.reaction-icons i:first-child {
+  margin-left: 0;
+  z-index: 3;
+}
+.reaction-icons i:nth-child(2) {
+  z-index: 2;
+}
+
+.reaction-icons .like-stat-icon { background-color: var(--primary); }
+.reaction-icons .celebrate-stat-icon { background-color: #7fc15c; }
+.reaction-icons .love-stat-icon { background-color: #f5987e; }
+
+/* Post Action Trigger Buttons */
+.post-actions-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 12px;
+}
+
+.post-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.post-action-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+}
+
+.post-action-btn.liked {
+  color: var(--primary);
+}
+
+/* ==========================================
+   3. Sidebar Widgets
+   ========================================== */
+
+/* Left Sidebar Profile Summary Card */
+.profile-summary-card {
+  text-align: center;
+  position: relative;
+}
+
+.profile-card-banner {
+  height: 56px;
+  background-color: #a0b4b7;
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-card-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-card);
+  margin-top: -36px;
+  margin-bottom: 12px;
+  background-color: var(--bg-card);
+  cursor: pointer;
+}
+
+.profile-card-name {
+  font-weight: 600;
+  font-size: 16px;
+  padding: 0 12px;
+  display: block;
+}
+
+.profile-card-name:hover {
+  text-decoration: underline;
+}
+
+.profile-card-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 4px 12px 16px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-card-stats {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-stat-row:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.profile-stat-label {
+  color: var(--text-secondary);
+}
+
+.profile-stat-val {
+  color: var(--primary);
+}
+
+.profile-card-items-link {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.profile-card-items-link:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Right Sidebar LinkedIn News Widget */
+.news-card {
+  padding: 12px 16px;
+}
+
+.news-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.news-card-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-item {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.news-item-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.news-item-title:hover {
+  color: var(--primary);
+}
+
+.news-item-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* ==========================================
+   4. Jobs Widget Component (.job-card)
+   ========================================== */
+.job-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-card);
+  transition: background-color 0.15s;
+}
+
+.job-card:hover {
+  background-color: var(--bg-hover);
+}
+
+.job-company-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #f3f2f0;
+}
+
+.job-card-details {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.job-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.job-title:hover {
+  text-decoration: underline;
+}
+
+.job-company {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.job-location {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.job-easy-apply {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #057642;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.job-meta-row {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.btn-job-action {
+  font-size: 18px;
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+}
+
+.btn-job-action:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   5. Messaging Dual-Pane Layout Widget
+   ========================================== */
+.messaging-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(100vh - var(--header-height) - 40px);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.messaging-list-pane {
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.messaging-pane-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.messaging-search-wrapper {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.messaging-search-box {
+  background-color: var(--bg-input);
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.messaging-search-box input {
+  background: transparent;
+  width: 100%;
+  margin-left: 8px;
+}
+
+.chat-threads-container {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.chat-thread-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.15s;
+}
+
+.chat-thread-item:hover, .chat-thread-item.active {
+  background-color: var(--bg-hover);
+}
+
+.chat-thread-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.chat-thread-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chat-thread-meta {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.chat-thread-name-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chat-thread-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.chat-thread-preview {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Messaging Chat Window Right Pane */
+.messaging-chat-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-header-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chat-header-status {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.chat-messages-container {
+  flex-grow: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chat-msg-row {
+  display: flex;
+  gap: 12px;
+  max-width: 80%;
+}
+
+.chat-msg-row.msg-me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.chat-msg-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-msg-bubble {
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 8px;
+  background-color: var(--bg-input);
+  font-size: 14px;
+}
+
+.chat-msg-row.msg-me .chat-msg-bubble {
+  border-radius: 8px 0 8px 8px;
+  background-color: var(--primary);
+  color: white;
+}
+
+.chat-msg-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.chat-msg-row.msg-me .chat-msg-time {
+  text-align: right;
+}
+
+.chat-input-area {
+  border-top: 1px solid var(--border-light);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-textarea {
+  width: 100%;
+  height: 60px;
+  resize: none;
+  font-size: 14px;
+  background-color: transparent;
+}
+
+.chat-input-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-input-actions {
+  display: flex;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.btn-send-message {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  transition: background-color 0.15s;
+}
+
+.btn-send-message:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ==========================================
+   6. Notifications Row Component
+   ========================================== */
+.notification-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-card);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.notification-row:hover, .notification-row.unread {
+  background-color: var(--bg-hover);
+}
+
+.notification-main {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.notification-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: block;
+  margin-top: 4px;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================
+   7. Modals Layout
+   ========================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 80px;
+  z-index: var(--z-modal);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  max-width: 550px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  transform: translateY(-50px);
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+}
+
+.modal.open .modal-dialog {
+  transform: translateY(0);
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.modal-close {
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+
+.modal-body {
+  padding: 16px 24px;
+}
+
+.modal-textarea {
+  width: 100%;
+  height: 150px;
+  resize: none;
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-top: 10px;
+}
+
+.modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-secondary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-light);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ==========================================
+   8. Dynamically Inserted & Custom Components
+   ========================================== */
+
+/* Comments Section */
+.comments-section {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-light);
+  background-color: var(--bg-hover);
+}
+
+.post-comment-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.post-comment-form img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-input-wrapper {
+  flex-grow: 1;
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background-color: var(--bg-card);
+  overflow: hidden;
+  padding: 4px 12px;
+  align-items: center;
+}
+
+.comment-input {
+  flex-grow: 1;
+  font-size: 13px;
+  background: transparent;
+}
+
+.btn-comment-post {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.comments-container-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.comment-item-name {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 80px;
+}
+
+.comment-item-bubble {
+  background-color: var(--bg-card);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  flex-grow: 1;
+  border: 1px solid var(--border-light);
+}
+
+/* Sponsored Ad Card */
+.ad-card {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ad-header {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.ad-header i {
+  margin-left: 4px;
+}
+
+.ad-subtitle {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.ad-logos-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ad-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ad-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ad-arrow {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.ad-title {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.ad-btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 6px 16px;
+  width: 80%;
+  transition: background-color 0.15s;
+}
+
+.ad-btn:hover {
+  background-color: var(--primary-light);
+}
+
+/* Jobs Empty Placeholder */
+.empty-placeholder {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-placeholder i {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.empty-placeholder p {
+  font-size: 14px;
+}
+
+/* Network Grid & Cards */
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.invitation-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.invitation-details {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.invitation-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.invitation-name {
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.invitation-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.invitation-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.invitation-mutual {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.invitation-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.suggestion-grid-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  padding-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.suggestion-banner {
+  height: 62px;
+  background-color: #a0b4b7;
+}
+
+.suggestion-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-card);
+  margin: -36px auto 12px auto;
+  background-color: var(--bg-card);
+  cursor: pointer;
+}
+
+.suggestion-name {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.suggestion-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.suggestion-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 4px 12px 12px 12px;
+  min-height: 50px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.suggestion-mutual {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.suggestion-btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  width: 80%;
+  margin: auto auto 0 auto;
+  transition: background-color 0.15s;
+}
+
+.suggestion-btn:hover {
+  background-color: var(--primary-light);
+}
+
+.suggestion-btn.pending {
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
+}
+
+.suggestion-btn.pending:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Discover Card Widget */
+.discover-card {
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.discover-item {
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.discover-item:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+.discover-card hr {
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  margin: 4px 0;
+}
+
+.discover-footer-link {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.discover-footer-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Sidebar Nav Card (Jobs and Network) */
+.sidebar-nav-card {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.sidebar-nav-item {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+  color: var(--text-secondary);
+}
+
+.sidebar-nav-item i {
+  margin-right: 10px;
+  width: 16px;
+  text-align: center;
+}
+
+.sidebar-nav-item:hover, .sidebar-nav-item.active {
+  color: var(--text-primary);
+}
+
+/* Suggested Connections List Widget */
+.suggested-connections-card {
+  padding: 16px;
+}
+
+.suggested-connections-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.suggested-connections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.suggested-user-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.suggested-user-row:hover {
+  transform: translateX(2px);
+}
+
+.suggested-user-row img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.suggested-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.suggested-user-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.suggested-user-name:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.suggested-user-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

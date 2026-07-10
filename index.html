@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Clone - Welcome to your professional community. Log in or sign up to connect.">
+  <title>LinkedIn: Log In or Sign Up | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0a66c2;
+      --primary-hover: #004182;
+      --primary-light: rgba(10, 102, 194, 0.1);
+      --bg-body: #ffffff;
+      --text-primary: rgba(0, 0, 0, 0.9);
+      --text-secondary: rgba(0, 0, 0, 0.6);
+      --border-color: rgba(0, 0, 0, 0.15);
+      --font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1128px;
+      margin: 0 auto;
+      background-color: var(--bg-body);
+    }
+
+    .logo-large {
+      color: var(--primary);
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .logo-large i {
+      font-size: 36px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-join {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 10px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-join:hover {
+      background-color: rgba(0,0,0,0.04);
+      color: var(--text-primary);
+    }
+
+    .btn-signin {
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 10px 24px;
+      border-radius: 24px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-signin:hover {
+      background-color: var(--primary-light);
+      border-width: 2px;
+      padding: 9px 23px;
+    }
+
+    .hero-section {
+      max-width: 1128px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 560px;
+    }
+
+    .hero-content h1 {
+      font-size: 56px;
+      font-weight: 200;
+      line-height: 1.15;
+      color: #8f5849;
+      margin-bottom: 32px;
+    }
+
+    .hero-form-group {
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .hero-input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .btn-submit-hero {
+      width: 100%;
+      height: 48px;
+      background-color: var(--primary);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 28px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit-hero:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      max-width: 560px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .cta-section {
+      background-color: #f3f2f0;
+      width: 100%;
+      padding: 60px 0;
+      margin-top: 40px;
+    }
+
+    .cta-content {
+      max-width: 1128px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cta-content h2 {
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-cta-pill {
+      background-color: transparent;
+      border: 1px solid var(--text-secondary);
+      color: var(--text-secondary);
+      border-radius: 24px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 24px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-cta-pill:hover {
+      background-color: rgba(0,0,0,0.04);
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    footer {
+      background-color: #f3f2f0;
+      padding: 40px 0;
+      width: 100%;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .footer-content {
+      max-width: 1128px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 0 24px;
+    }
+
+    .footer-col h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1128px;
+      margin: 40px auto 0 auto;
+      padding: 24px 24px 0 24px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @media screen and (max-width: 991px) {
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+        margin: 20px auto;
+        gap: 32px;
+      }
+      .hero-content h1 {
+        font-size: 40px;
+        margin-bottom: 24px;
+      }
+      .hero-form-group {
+        margin: 0 auto 20px auto;
+      }
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 576px) {
+      header {
+        padding: 12px 16px;
+      }
+      .nav-actions {
+        gap: 8px;
+      }
+      .btn-signin {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+      .btn-join {
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-large">
+      <span>Linked</span><i class="fa-brands fa-linkedin"></i>
+    </a>
+    <div class="nav-actions">
+      <a href="signup.html" class="btn-join">Join now</a>
+      <a href="login.html" class="btn-signin">Sign in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Welcome to your professional community</h1>
+        
+        <form onsubmit="event.preventDefault(); window.location.href='signup.html';">
+          <div class="hero-form-group">
+            <input type="text" placeholder="Email or phone number" class="hero-input" required>
+            <input type="password" placeholder="Password" class="hero-input" required>
+            <button type="submit" class="btn-submit-hero">Agree & Join</button>
+          </div>
+        </form>
+      </div>
+      <div class="hero-image">
+        <img src="assets/images/explore_12.jpg" alt="LinkedIn Welcome Illustration" onerror="this.src='https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=600&auto=format&fit=crop&q=80'">
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Explore collaborative articles, skill opportunities, and job openings</h2>
+        <div class="cta-buttons">
+          <a href="login.html" class="btn-cta-pill">Find a job</a>
+          <a href="login.html" class="btn-cta-pill">Find people you know</a>
+          <a href="login.html" class="btn-cta-pill">Learn a new skill</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>General</h3>
+        <ul>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="login.html">Help Center</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Browse LinkedIn</h3>
+        <ul>
+          <li><a href="login.html">Learning</a></li>
+          <li><a href="login.html">Jobs</a></li>
+          <li><a href="login.html">Salary</a></li>
+          <li><a href="login.html">Mobile</a></li>
+          <li><a href="login.html">Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Business Solutions</h3>
+        <ul>
+          <li><a href="login.html">Talent</a></li>
+          <li><a href="login.html">Marketing</a></li>
+          <li><a href="login.html">Sales</a></li>
+          <li><a href="login.html">Learning</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Directories</h3>
+        <ul>
+          <li><a href="login.html">Members</a></li>
+          <li><a href="login.html">Jobs</a></li>
+          <li><a href="login.html">Companies</a></li>
+          <li><a href="login.html">Featured</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>LinkedIn Clone Corporation &copy; 2026</span>
+      <span>Praveen Kumar B</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn My Network - Manage connections, accept invitations, and grow your professional network.">
+  <title>My Network | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item active">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item">Help</a>
+                <a href="#" class="me-dropdown-item">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showToast('Manage network sidebar')">
+      <i class="fa-solid fa-users-gear"></i>
+      <span>Manage</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main Network Container Layout
+       ========================================== -->
+  <div class="main-container two-columns fade-in-up">
+
+    <!-- Left Column: Manage Network Navigation -->
+    <aside class="left-column">
+      <div class="card-widget sidebar-nav-card">
+        <h2 style="font-size:16px; font-weight:600; color:var(--text-primary); margin-bottom:4px; padding: 0 4px;">Manage my network</h2>
+        <div class="sidebar-nav-item active" onclick="showToast('Connections details list')"><i class="fa-solid fa-user-group"></i> Connections</div>
+        <div class="sidebar-nav-item" onclick="showToast('Contacts import details')"><i class="fa-solid fa-address-book"></i> Contacts</div>
+        <div class="sidebar-nav-item" onclick="showToast('People I follow')"><i class="fa-solid fa-user"></i> People I Follow</div>
+        <div class="sidebar-nav-item" onclick="showToast('Groups portal')"><i class="fa-solid fa-users"></i> Groups</div>
+        <div class="sidebar-nav-item" onclick="showToast('Events portal')"><i class="fa-solid fa-calendar-days"></i> Events</div>
+        <div class="sidebar-nav-item" onclick="showToast('Pages followed')"><i class="fa-solid fa-building"></i> Pages</div>
+        <div class="sidebar-nav-item" onclick="showToast('Newsletters subscriptions')"><i class="fa-solid fa-newspaper"></i> Newsletters</div>
+        <div class="sidebar-nav-item" onclick="showToast('Hashtags followed')"><i class="fa-solid fa-hashtag"></i> Hashtags</div>
+      </div>
+    </aside>
+
+    <!-- Right Main Column: Invitations & Recommendations -->
+    <main class="center-column" style="display:flex; flex-direction:column; gap:16px;">
+      
+      <!-- Invitations Card -->
+      <div class="card-widget">
+        <div style="padding:16px; border-bottom:1px solid var(--border-light); font-weight:600; font-size:16px; display:flex; justify-content:space-between; align-items:center;">
+          <span>Invitations</span>
+          <a href="#" style="color:var(--primary); font-size:14px;" onclick="showToast('Manage all invitations')">See all</a>
+        </div>
+        <!-- Load invitations from network.js -->
+        <div id="invitations-container"></div>
+      </div>
+
+      <!-- Recommendations grid section -->
+      <div>
+        <h3 style="font-size:16px; font-weight:500; color:var(--text-secondary); margin-bottom:12px; padding: 0 4px;">People you may know based on your profile</h3>
+        <!-- Suggestions Grid (Loaded dynamically by network.js) -->
+        <div id="suggestions-grid" class="suggestions-grid">
+          <!-- JS inserts suggested connection cards here -->
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/network.js"></script>
+</body>
+</html>

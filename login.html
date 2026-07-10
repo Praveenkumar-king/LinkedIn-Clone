@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Login - Sign in to access your professional network, jobs, and news.">
+  <title>LinkedIn Login, Sign in | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0a66c2;
+      --primary-hover: #004182;
+      --text-primary: rgba(0, 0, 0, 0.9);
+      --text-secondary: rgba(0, 0, 0, 0.6);
+      --bg-body: #ffffff;
+      --border-color: rgba(0, 0, 0, 0.6);
+      --font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px 50px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 1128px;
+      margin: 0 auto;
+    }
+
+    .logo-large {
+      color: var(--primary);
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-large i {
+      font-size: 36px;
+    }
+
+    main {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+      padding: 32px 24px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .login-header {
+      margin-bottom: 24px;
+    }
+
+    .login-header h1 {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .login-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid rgba(0,0,0,0.6);
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .forgot-link {
+      display: block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      height: 48px;
+      background-color: var(--primary);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 28px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: .25em;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: .25em;
+    }
+
+    .btn-social {
+      width: 100%;
+      height: 40px;
+      border: 1px solid rgba(0,0,0,0.6);
+      border-radius: 28px;
+      background-color: white;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-social:hover {
+      background-color: rgba(0,0,0,0.04);
+      border-color: var(--text-primary);
+    }
+
+    .btn-social i {
+      font-size: 16px;
+    }
+
+    .btn-social.google i { color: #ea4335; }
+    .btn-social.apple i { color: #000000; }
+
+    .signup-text {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 24px;
+      color: var(--text-secondary);
+    }
+
+    .signup-text a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #f3f2f0;
+      width: 100%;
+      padding: 24px 0;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .footer-content {
+      max-width: 1128px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0 24px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media screen and (max-width: 768px) {
+      header {
+        padding: 16px 20px;
+      }
+      .login-container {
+        border: none;
+        box-shadow: none;
+        padding: 16px 0;
+      }
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-large">
+      <span>Linked</span><i class="fa-brands fa-linkedin"></i>
+    </a>
+  </header>
+
+  <main>
+    <div class="login-container">
+      <div class="login-header">
+        <h1>Sign in</h1>
+        <p>Stay updated on your professional world</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <input type="text" id="email-input" class="form-input" placeholder="Email or Phone" required>
+        </div>
+
+        <div class="form-group" style="position: relative;">
+          <input type="password" id="password-input" class="form-input" placeholder="Password" required>
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility()">Show</button>
+        </div>
+
+        <a href="#" class="forgot-link" onclick="alert('Forgot password feature simulated. Click OK to continue.')">Forgot password?</a>
+
+        <button type="submit" class="btn-login">Sign in</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <button class="btn-social google" onclick="socialLogin('Google')">
+        <i class="fa-brands fa-google"></i> Sign in with Google
+      </button>
+      <button class="btn-social apple" onclick="socialLogin('Apple')">
+        <i class="fa-brands fa-apple"></i> Sign in with Apple
+      </button>
+
+      <div class="signup-text">
+        New to LinkedIn? <a href="signup.html">Join now</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#">User Agreement</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Community Guidelines</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Send Feedback</a>
+      </div>
+      <span>LinkedIn Corporation &copy; 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById('password-input');
+      const toggleBtn = document.querySelector('.password-toggle');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.textContent = 'Hide';
+      } else {
+        passwordInput.type = 'password';
+        toggleBtn.textContent = 'Show';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      // Redirect to home feed directly on form submit
+      window.location.href = 'home.html';
+    }
+
+    function socialLogin(provider) {
+      alert(`Sign in with ${provider} initiated.`);
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>

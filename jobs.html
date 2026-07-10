@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Jobs - Explore career openings matching your skills. Easy Apply.">
+  <title>Jobs | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item active">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item">Help</a>
+                <a href="#" class="me-dropdown-item">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showToast('Job filter sheet opened.')">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Search</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main Jobs Container Layout
+       ========================================== -->
+  <div class="main-container two-columns fade-in-up">
+
+    <!-- Left Column: Navigation menu -->
+    <aside class="left-column">
+      <div class="card-widget sidebar-nav-card">
+        <div class="sidebar-nav-item active" onclick="showToast('My Jobs folder')"><i class="fa-solid fa-bookmark"></i> My Jobs</div>
+        <div class="sidebar-nav-item" onclick="showToast('Job Alerts setup')"><i class="fa-solid fa-bell"></i> Job Alerts</div>
+        <div class="sidebar-nav-item" onclick="showToast('Salary estimations')"><i class="fa-solid fa-wallet"></i> Salary</div>
+        <div class="sidebar-nav-item" onclick="showToast('Assessments portal')"><i class="fa-solid fa-square-poll-vertical"></i> Skill Assessments</div>
+        <div class="sidebar-nav-item" onclick="showToast('Interview preparation guide')"><i class="fa-solid fa-file-invoice"></i> Interview Prep</div>
+        <div class="sidebar-nav-item" onclick="showToast('Resume Builder wizard')"><i class="fa-solid fa-file-arrow-up"></i> Resume Builder</div>
+      </div>
+    </aside>
+
+    <!-- Right Main Column: Job Listings -->
+    <main class="center-column">
+      
+      <!-- Recommended Header & Filter -->
+      <div class="card-widget" style="padding:16px 20px;">
+        <h2 style="font-size:18px; font-weight:600; margin-bottom:12px;">Recommended for you</h2>
+        <div class="search-bar-wrapper" style="background-color: var(--bg-input); border-radius: 4px; display: flex; align-items: center; padding: 0 16px; height: 38px; width: 100%; max-width: 100%;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="job-filter-input" placeholder="Search jobs by title or company..." style="width: 100%;">
+        </div>
+      </div>
+
+      <!-- Jobs container list (Loaded dynamically by jobs.js) -->
+      <div class="card-widget" id="jobs-container">
+        <!-- JS inserts jobs list cards here -->
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ==========================================
+       4. Job Detail Dialog Modal
+       ========================================== -->
+  <div class="modal" id="job-detail-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Job Details</h3>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="job-detail-modal-body">
+        <!-- Filled dynamically on click -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/jobs.js"></script>
+</body>
+</html>

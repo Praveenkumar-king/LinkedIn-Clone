@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Feed - Connect, share professional updates, and read the latest industry news.">
+  <title>Feed | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      
+      <!-- Left side: Logo and search -->
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+
+      <!-- Right side: Nav links -->
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+            <span class="badge pulse-badge">2</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+            <span class="badge pulse-badge">2</span>
+          </a>
+
+          <!-- User Menu -->
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+
+            <!-- Me Menu Dropdown -->
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item" onclick="showToast('Settings opened.')">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item" onclick="showToast('Help opened.')">Help</a>
+                <a href="#" class="me-dropdown-item" onclick="showToast('Language settings.')">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+
+          </div>
+        </nav>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+      <span class="badge">2</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="openModal('create-post-modal')">
+      <i class="fa-regular fa-square-plus" style="font-size:24px;"></i>
+      <span>Post</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+      <span class="badge">2</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main App Feed Container Layout
+       ========================================== -->
+  <div class="main-container fade-in-up">
+
+    <!-- Left Column (Profile & Groups) -->
+    <aside class="left-column">
+      
+      <!-- Profile Card -->
+      <div class="card-widget profile-summary-card">
+        <div class="profile-card-banner" style="background-image: url('assets/images/explore_1.jpg');"></div>
+        <img src="assets/avatars/avatar_praveen.jpg" class="profile-card-avatar" alt="Profile" onclick="window.location.href='profile.html'">
+        <a href="profile.html" class="profile-card-name">Praveen Kumar B</a>
+        <p class="profile-card-headline">Frontend Developer | HTML, CSS, JavaScript</p>
+        
+        <div class="profile-card-stats">
+          <div class="profile-stat-row" onclick="window.location.href='network.html'">
+            <span class="profile-stat-label">Connections</span>
+            <span class="profile-stat-val">1,243</span>
+          </div>
+          <div class="profile-stat-row" onclick="showToast('Profile views dashboard')">
+            <span class="profile-stat-label">Who viewed your profile</span>
+            <span class="profile-stat-val">128</span>
+          </div>
+        </div>
+
+        <div class="profile-card-items-link" onclick="showToast('My Items list')">
+          <i class="fa-solid fa-bookmark" style="color:var(--text-secondary);"></i>
+          <span>My Items</span>
+        </div>
+      </div>
+
+      <!-- Discover Card -->
+      <div class="card-widget discover-card">
+        <div class="discover-item" onclick="showToast('Groups portal')">Groups</div>
+        <div class="discover-item" onclick="showToast('Events portal')">
+          <span>Events</span> <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="discover-item" onclick="showToast('Followed hashtags list')">Followed Hashtags</div>
+        <hr>
+        <div class="discover-footer-link" onclick="showToast('Discover more topics')">Discover more</div>
+      </div>
+
+    </aside>
+
+    <!-- Center Column (Feed & Share Post box) -->
+    <main class="center-column">
+      
+      <!-- Share box Card -->
+      <div class="card-widget share-box">
+        <div class="share-box-top">
+          <img src="assets/avatars/avatar_praveen.jpg" class="share-box-avatar" alt="">
+          <button class="btn-trigger-post" onclick="openModal('create-post-modal')">Start a post</button>
+        </div>
+        <div class="share-box-bottom">
+          <button class="share-option-btn opt-photo" onclick="openModal('create-post-modal')">
+            <i class="fa-regular fa-image"></i>
+            <span>Photo</span>
+          </button>
+          <button class="share-option-btn opt-video" onclick="openModal('create-post-modal')">
+            <i class="fa-solid fa-video"></i>
+            <span>Video</span>
+          </button>
+          <button class="share-option-btn opt-event" onclick="openModal('create-post-modal')">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>Event</span>
+          </button>
+          <button class="share-option-btn opt-article" onclick="showToast('Write Article editor opened.')">
+            <i class="fa-regular fa-newspaper"></i>
+            <span>Write article</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed stream container (Dynamic JS updates) -->
+      <div id="feed-container"></div>
+
+    </main>
+
+    <!-- Right Column (News & Ads) -->
+    <aside class="right-column">
+      
+      <!-- LinkedIn News Widget -->
+      <div class="card-widget news-card">
+        <div class="news-card-header">
+          <h2>LinkedIn News</h2>
+          <i class="fa-solid fa-circle-info" style="color: var(--text-secondary); font-size: 14px; cursor: pointer;" onclick="showToast('Industry news helper info')"></i>
+        </div>
+        <div class="news-list">
+          <div class="news-item" onclick="showToast('News story details')">
+            <span class="news-item-title">Frontend Trends 2026</span>
+            <span class="news-item-meta">4d ago &bull; 8,245 readers</span>
+          </div>
+          <div class="news-item" onclick="showToast('News story details')">
+            <span class="news-item-title">Design Systems Expand</span>
+            <span class="news-item-meta">2d ago &bull; 14,249 readers</span>
+          </div>
+          <div class="news-item" onclick="showToast('News story details')">
+            <span class="news-item-title">Work from Home Guidelines</span>
+            <span class="news-item-meta">1d ago &bull; 1,294 readers</span>
+          </div>
+          <div class="news-item" onclick="showToast('News story details')">
+            <span class="news-item-title">AI in UI Code Engineering</span>
+            <span class="news-item-meta">6h ago &bull; 24,930 readers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sponsored Ad card -->
+      <div class="card-widget ad-card">
+        <div class="ad-header">Ad <i class="fa-solid fa-ellipsis"></i></div>
+        <span class="ad-subtitle">Get the latest updates on Web Technologies</span>
+        <div class="ad-logos-row">
+          <img src="assets/avatars/avatar_praveen.jpg" class="ad-avatar" alt="">
+          <i class="fa-solid fa-arrow-right-arrow-left ad-arrow"></i>
+          <img src="assets/logos/logo_large.png" class="ad-logo" alt="">
+        </div>
+        <span class="ad-title">Praveen, build your skills in minutes!</span>
+        <button class="ad-btn" onclick="showToast('Ad follow triggered')">Follow Verde Kitchen</button>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ==========================================
+       4. Create Post Dialog Modal
+       ========================================== -->
+  <div class="modal" id="create-post-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Create a post</h3>
+        <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="create-post-form">
+        <div class="modal-body">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:16px;">
+            <img src="assets/avatars/avatar_praveen.jpg" style="width:48px; height:48px; border-radius:50%; object-fit:cover;" alt="">
+            <div>
+              <span style="font-weight:600; font-size:16px; display:block;">Praveen Kumar B</span>
+              <button type="button" style="border: 1px solid var(--text-secondary); border-radius: 12px; font-size: 12px; padding: 2px 8px; color:var(--text-secondary); display:flex; align-items:center; gap:4px;">
+                <i class="fa-solid fa-earth-americas"></i> Anyone <i class="fa-solid fa-caret-down"></i>
+              </button>
+            </div>
+          </div>
+          <textarea id="create-post-textarea" placeholder="What do you want to talk about?" class="modal-textarea" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <div style="display:flex; gap:16px; align-items:center; margin-right:auto; color:var(--text-secondary); font-size:18px;">
+            <i class="fa-regular fa-image" style="cursor:pointer;" onclick="showToast('Add photo attachment')"></i>
+            <i class="fa-solid fa-video" style="cursor:pointer;" onclick="showToast('Add video attachment')"></i>
+            <i class="fa-regular fa-calendar-days" style="cursor:pointer;" onclick="showToast('Add event schedule')"></i>
+            <i class="fa-solid fa-ellipsis" style="cursor:pointer;"></i>
+          </div>
+          <button type="button" class="btn-secondary modal-close">Cancel</button>
+          <button type="submit" class="btn-primary">Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>

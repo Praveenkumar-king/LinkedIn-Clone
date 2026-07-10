@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Inbox - Message your connections, chat in real-time, and view chat history.">
+  <title>Messaging | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Online status dot custom badge in messaging thread list */
+    .online-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--green-online);
+      border: 2px solid var(--bg-card);
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item active">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item">Help</a>
+                <a href="#" class="me-dropdown-item">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+    </a>
+    <a href="messaging.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-message"></i>
+      <span>Messaging</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main Inbox Split-Pane Layout
+       ========================================== -->
+  <div class="main-container single-column fade-in-up">
+
+    <div class="messaging-layout">
+
+      <!-- Left Chat Threads list pane -->
+      <div class="messaging-list-pane">
+        <div class="messaging-pane-header">
+          <span>Messaging</span>
+          <div style="display:flex; gap:16px; color:var(--text-secondary); font-size:16px;">
+            <i class="fa-regular fa-pen-to-square" style="cursor:pointer;" onclick="showToast('Compose new message')"></i>
+            <i class="fa-solid fa-ellipsis" style="cursor:pointer;"></i>
+          </div>
+        </div>
+        <div class="messaging-search-wrapper">
+          <div class="messaging-search-box">
+            <i class="fa-solid fa-magnifying-glass" style="color:var(--text-secondary);"></i>
+            <input type="text" placeholder="Search messages">
+          </div>
+        </div>
+        
+        <!-- Chat Threads list container -->
+        <div class="chat-threads-container" id="chat-threads-list">
+          <!-- Loaded dynamically by messaging.js -->
+        </div>
+      </div>
+
+      <!-- Right Conversation chat bubble details pane -->
+      <div class="messaging-chat-pane" id="messaging-chat-view">
+        
+        <!-- Active Chat Header -->
+        <div class="chat-header">
+          <!-- Back button on mobile only to slide to threads list -->
+          <button style="font-size:18px; color:var(--text-secondary); margin-right:8px; display:none;" class="btn-chat-mobile-back" onclick="closeActiveChat()"><i class="fa-solid fa-arrow-left"></i></button>
+          
+          <img src="" id="chat-header-avatar" style="width:40px; height:40px; border-radius:50%; object-fit:cover;" alt="">
+          <div style="display:flex; flex-direction:column; flex-grow:1;">
+            <span class="chat-header-name" id="chat-header-name"></span>
+            <span class="chat-header-status" id="chat-header-status"></span>
+          </div>
+          <div style="display:flex; gap:20px; color:var(--text-secondary); font-size:16px;">
+            <i class="fa-solid fa-video" style="cursor:pointer;" onclick="showToast('Video call initiated')"></i>
+            <i class="fa-solid fa-star" style="cursor:pointer;" onclick="showToast('Chat thread starred')"></i>
+          </div>
+        </div>
+
+        <!-- Scrollable bubble messages list viewport -->
+        <div class="chat-messages-container" id="chat-viewport">
+          <!-- Filled by messaging.js -->
+        </div>
+
+        <!-- Chat form compose input box area -->
+        <form class="chat-input-area" id="chat-message-form">
+          <textarea class="chat-textarea" id="chat-textarea-input" placeholder="Write a message..."></textarea>
+          
+          <div class="chat-input-controls">
+            <div class="chat-input-actions">
+              <i class="fa-regular fa-image" style="cursor:pointer;" onclick="showToast('Attach image')"></i>
+              <i class="fa-solid fa-paperclip" style="cursor:pointer;" onclick="showToast('Attach document file')"></i>
+              <i class="fa-regular fa-face-smile" style="cursor:pointer;" onclick="showToast('Add emoji')"></i>
+            </div>
+            <button type="submit" class="btn-send-message">Send</button>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/messaging.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+/* style.css - LinkedIn Clone core variables and base layouts */
+
+/* ==========================================
+   1. Design System & CSS Variables
+   ========================================== */
+:root {
+  /* Colors */
+  --primary: #0a66c2;
+  --primary-hover: #004182;
+  --primary-light: rgba(10, 102, 194, 0.1);
+  --bg-body: #f3f2f0;
+  --bg-card: #ffffff;
+  --bg-hover: #f3f2f0;
+  --bg-input: #edf3f8;
+  --border-color: #d9d9d9;
+  --border-light: #e0e0e0;
+  
+  --text-primary: rgba(0, 0, 0, 0.9);
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --text-link: #0a66c2;
+  --text-white: #ffffff;
+  
+  --green-online: #057642;
+  --red-badge: #ac2216;
+  
+  /* Fonts */
+  --font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  
+  /* Box Shadow */
+  --shadow-card: 0px 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 4px 4px rgba(0, 0, 0, 0.02);
+  --border-radius: 8px;
+  
+  /* Dimensions */
+  --header-height: 52px;
+  --content-max-width: 1128px;
+  
+  /* Z-indices */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-modal: 1000;
+}
+
+/* ==========================================
+   2. CSS Reset & Global Elements
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.42857;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+input, textarea {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================
+   3. Main Header Navigation Bar
+   ========================================== */
+.global-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: var(--z-header);
+  padding: 0 24px;
+}
+
+.header-content {
+  max-width: var(--content-max-width);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+  max-width: 400px;
+}
+
+.logo-icon {
+  color: var(--primary);
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.logo-icon:hover {
+  transform: scale(1.05);
+}
+
+.search-bar-wrapper {
+  background-color: var(--bg-input);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 12px;
+  height: 34px;
+  width: 100%;
+  max-width: 280px;
+  transition: max-width 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.search-bar-wrapper:focus-within {
+  max-width: 380px;
+  border-color: var(--text-primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+.search-bar-wrapper i {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+.search-bar-wrapper input {
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.search-bar-wrapper input::placeholder {
+  color: var(--text-secondary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-link-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: var(--header-height);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s;
+}
+
+.nav-link-item:hover {
+  color: var(--text-primary);
+}
+
+.nav-link-item i {
+  font-size: 20px;
+  margin-bottom: 2px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link-item.active {
+  color: var(--text-primary);
+}
+
+.nav-link-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+}
+
+.nav-link-item .badge {
+  position: absolute;
+  top: 4px;
+  right: 20px;
+  background-color: var(--red-badge);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 5px;
+  min-width: 16px;
+  text-align: center;
+}
+
+/* User Profile Me Dropdown in Nav */
+.me-nav {
+  border-left: 1px solid var(--border-light);
+  padding-left: 12px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.me-avatar-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.me-link-text {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 1px;
+}
+
+.me-dropdown {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  width: 260px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: none;
+  flex-direction: column;
+  z-index: var(--z-dropdown);
+  padding: 8px 0;
+}
+
+.me-dropdown.open {
+  display: flex;
+}
+
+.me-dropdown-profile-card {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  gap: 12px;
+}
+
+.me-dropdown-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.me-dropdown-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.me-dropdown-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.me-dropdown-headline {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.me-dropdown-btn {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 2px 12px;
+  text-align: center;
+  margin-top: 8px;
+  display: block;
+}
+
+.me-dropdown-btn:hover {
+  background-color: var(--primary-light);
+}
+
+.me-dropdown-links {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.me-dropdown-links-header {
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 16px;
+}
+
+.me-dropdown-item {
+  padding: 6px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.me-dropdown-item:hover {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   4. App Core Grid Container Layout
+   ========================================== */
+.main-container {
+  max-width: var(--content-max-width);
+  width: 100%;
+  margin: calc(var(--header-height) + 16px) auto 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 225px 1fr 290px;
+  gap: 24px;
+  transition: grid-template-columns 0.3s;
+}
+
+.main-container.two-columns {
+  grid-template-columns: 225px 1fr;
+}
+
+.main-container.profile-layout {
+  grid-template-columns: 1fr 300px;
+}
+
+.main-container.single-column {
+  grid-template-columns: 1fr;
+}
+
+/* ==========================================
+   5. Card Common Styles
+   ========================================== */
+.card-widget {
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-card);
+}

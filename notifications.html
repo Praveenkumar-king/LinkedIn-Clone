@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LinkedIn Notifications - Keep track of your profile views, network updates, and post likes.">
+  <title>Notifications | LinkedIn</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Custom style for filter buttons list */
+    .notification-filter-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .notification-filter-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .notification-filter-btn.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Notification unread item indicator style overrides */
+    .notification-row.unread {
+      background-color: #edf3f8 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       1. Top Sticky Navigation Bar
+       ========================================== -->
+  <header class="global-header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="home.html" class="logo-icon">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <div class="search-bar-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search">
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="header-nav">
+          <a href="home.html" class="nav-link-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+          <a href="network.html" class="nav-link-item">
+            <i class="fa-solid fa-user-group"></i>
+            <span>My Network</span>
+          </a>
+          <a href="jobs.html" class="nav-link-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Jobs</span>
+          </a>
+          <a href="messaging.html" class="nav-link-item">
+            <i class="fa-solid fa-message"></i>
+            <span>Messaging</span>
+          </a>
+          <a href="notifications.html" class="nav-link-item active">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <div class="me-nav" id="me-nav-trigger">
+            <a href="#" class="nav-link-item" style="border:none; width:auto; padding:0 8px;">
+              <img src="assets/avatars/avatar_praveen.jpg" class="me-avatar-img" alt="Me avatar">
+              <span class="me-link-text">Me <i class="fa-solid fa-caret-down"></i></span>
+            </a>
+            <div class="me-dropdown" id="me-dropdown-menu">
+              <div class="me-dropdown-profile-card">
+                <img src="assets/avatars/avatar_praveen.jpg" class="me-dropdown-avatar" alt="">
+                <div class="me-dropdown-details">
+                  <span class="me-dropdown-name">Praveen Kumar B</span>
+                  <span class="me-dropdown-headline">Frontend Developer | HTML, CSS, JavaScript</span>
+                </div>
+              </div>
+              <a href="profile.html" class="me-dropdown-btn" style="margin: 8px 16px;">View Profile</a>
+              <div class="me-dropdown-links">
+                <span class="me-dropdown-links-header">Account</span>
+                <a href="#" class="me-dropdown-item">Settings & Privacy</a>
+                <a href="#" class="me-dropdown-item">Help</a>
+                <a href="#" class="me-dropdown-item">Language</a>
+              </div>
+              <div class="me-dropdown-links" style="border-bottom:none;">
+                <a href="index.html" class="me-dropdown-item">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. Mobile Sticky Bottom Navigation
+       ========================================== -->
+  <nav class="mobile-nav-bar">
+    <a href="home.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="network.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user-group"></i>
+      <span>Network</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="markAllNotificationsRead()">
+      <i class="fa-solid fa-square-check"></i>
+      <span>Read All</span>
+    </a>
+    <a href="jobs.html" class="mobile-nav-item">
+      <i class="fa-solid fa-briefcase"></i>
+      <span>Jobs</span>
+    </a>
+    <a href="notifications.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-bell"></i>
+      <span>Notifications</span>
+    </a>
+  </nav>
+
+  <!-- ==========================================
+       3. Main Notifications Container Layout
+       ========================================== -->
+  <div class="main-container two-columns fade-in-up">
+
+    <!-- Left Column: Manage Notifications list -->
+    <aside class="left-column">
+      <div class="card-widget" style="padding: 12px; display:flex; flex-direction:column; gap:8px;">
+        <h2 style="font-size:16px; font-weight:600; padding:4px 16px; margin-bottom:8px; color:var(--text-primary);">Manage your Notifications</h2>
+        <button class="notification-filter-btn active" data-filter="all">All</button>
+        <button class="notification-filter-btn" data-filter="unread">Unread</button>
+        <button class="notification-filter-btn" data-filter="post">My posts</button>
+        <button class="notification-filter-btn" data-filter="connection">Connections</button>
+      </div>
+    </aside>
+
+    <!-- Center Column: Notifications Feed list -->
+    <main class="center-column">
+      
+      <!-- Notifications Header -->
+      <div class="card-widget" style="padding:16px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light);">
+        <h2 style="font-size:18px; font-weight:600;">Recent Notifications</h2>
+        <button style="color:var(--primary); font-weight:600; font-size:14px;" onclick="markAllNotificationsRead()">Mark all as read</button>
+      </div>
+
+      <!-- Notifications stream container (Loaded dynamically by notifications.js) -->
+      <div class="card-widget" id="notifications-container">
+        <!-- JS inserts rows here -->
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- JavaScript Imports -->
+  <script src="js/app.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
