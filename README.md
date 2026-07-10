@@ -148,7 +148,14 @@ AI tools were used for UI brainstorming, layout planning, and CSS/JS optimizatio
 
 ---
 
-**Author**: **Praveen Kumar B** (Frontend Developer)  
-🌐 Portfolio: [praveenkumar.dev](#)  
-💻 GitHub: [PraveenKumar-Official](https://github.com/PraveenKumar-Official)  
-💼 LinkedIn: [Praveen Kumar B](https://linkedin.com/in/praveen-kumar-b)
+👨‍💼 **Author:** Praveen Kumar B (Full Stack Developer)
+
+🌐 **Portfolio:** [Praveen Kumar B](https://praveen-kumar-b.web.app/)
+
+💻 **GitHub:** [Praveen Kumar B](https://github.com/praveenkumar-king)
+
+💼 **LinkedIn:** [Praveen Kumar B](https://www.linkedin.com/in/praveenkumarbofficial/)
+
+---
+
+# 📚 TAP Academy Frontend Assignment
